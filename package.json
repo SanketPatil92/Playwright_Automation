@@ -1,0 +1,25 @@
+{
+  "name": "playwright-ui-api-framework",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript UI and API test framework for automationintesting.online",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --project=ui",
+    "test:api": "playwright test --project=api",
+    "test:e2e": "playwright test --project=e2e",
+    "test:headed": "playwright test --project=ui --project=e2e --headed",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "typecheck": "tsc -p ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^26.6.5",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.1.2"
+  }
+}

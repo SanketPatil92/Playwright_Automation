@@ -1,0 +1,17 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Local environment (copy from .env.example)
+.env
+
+# Personal scratch tests (kept locally, not pushed)
+tests/example.spec.ts
+tests/todo.spec.ts
+tests/first_test.ts
+tests/seed.spec.ts

@@ -1,0 +1,59 @@
+name: Playwright Tests
+
+on:
+  push:
+    branches: ['**'] # every branch
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # allow a manual run from the Actions tab
+
+jobs:
+  test:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    env:
+      CI: true
+      # Defaults point at the public demo. To target another env, add repository
+      # variables/secrets with these names and they override the defaults.
+      BASE_URL: ${{ vars.BASE_URL || 'https://automationintesting.online' }}
+      ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME || 'admin' }}
+      ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD || 'password' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      # Only Chromium is used by the ui/e2e projects, so skip Firefox/WebKit downloads.
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        run: npx playwright test
+
+      # Upload even when tests fail (that's when you need the report most).
+      - name: Upload HTML report
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30
+
+      # Traces, screenshots and videos of failed/retried tests.
+      - name: Upload test results (traces)
+        uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 7
